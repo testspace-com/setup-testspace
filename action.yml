@@ -41,7 +41,8 @@ runs:
             folder=$LOCALAPPDATA\Programs\testspace
             mkdir -p "$folder"
             curl -OsSL ${base_url}/testspace-windows${version}.zip
-            unzip -q -o testspace-windows${version}.zip -d $RUNNER_TEMP
+            # Windows' own tar (bsdtar) reads zip; Git Bash's tar doesn't, and its unzip isn't always there (#22)
+            "$SYSTEMROOT\\System32\\tar.exe" -xf testspace-windows${version}.zip -C "$RUNNER_TEMP"
             rm testspace-windows${version}.zip
             cp -f -p -u $RUNNER_TEMP/testspace.exe "$folder"
             ;;
